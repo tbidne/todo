@@ -1,3 +1,5 @@
+{-# LANGUAGE CPP #-}
+
 module Todo.Index
   ( -- * Types
     Index,
@@ -61,7 +63,11 @@ import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map
 import Data.Sequence qualified as Seq
 import Data.Set qualified as Set
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+import Data.Set.NonEmpty (data IsEmpty, data IsNonEmpty)
+#else
 import Data.Set.NonEmpty (pattern IsEmpty, pattern IsNonEmpty)
+#endif
 import Data.Set.NonEmpty qualified as NESet
 import Effects.FileSystem.FileReader (MonadFileReader (readBinaryFile))
 import Todo.Data.Task

@@ -42,11 +42,14 @@
       inputs.exception-utils.follows = "exception-utils";
       inputs.fs-utils.follows = "fs-utils";
     };
-    refined-extras = {
-      url = "github:tbidne/refined-extras";
+    smart-math = {
+      url = "github:tbidne/smart-math";
       inputs.flake-parts.follows = "flake-parts";
       inputs.nix-hs-utils.follows = "nix-hs-utils";
       inputs.nixpkgs.follows = "nixpkgs";
+
+      inputs.algebra-simple.follows = "algebra-simple";
+      inputs.bounds.follows = "bounds";
     };
   };
 
@@ -63,26 +66,18 @@
         { pkgs, ... }:
         let
           hlib = pkgs.haskell.lib;
-          ghc-version = "ghc9101";
+          ghc-version = "ghc9125";
           compiler = pkgs.haskell.packages."${ghc-version}".override {
             overrides =
               final: prev:
               {
-                path = hlib.dontCheck prev.path_0_9_6;
-                text-display = (
-                  final.callHackageDirect {
-                    pkg = "text-display";
-                    ver = "1.0.0.0";
-                    sha256 = "sha256-sMwsD9IzthGRoDu7FlSQLDXnTHc8RRrDy8mprUUuyJY=";
-                  } { }
-                );
               }
               // nix-hs-utils.mkLibs inputs final [
                 "algebra-simple"
                 "bounds"
                 "exception-utils"
                 "fs-utils"
-                "refined-extras"
+                "smart-math"
               ]
               // nix-hs-utils.mkRelLibs "${inputs.monad-effects}/lib" final [
                 "effects-env"
@@ -105,24 +100,7 @@
               inherit compiler pkgs returnShellEnv;
               name = "todo";
               root = ./.;
-
-              # TODO: Once hlint is back to working with our GHC we can
-              # use nix-hs-utils.mkDevTools ++ webDeps.
-              devTools = [
-                (hlib.dontCheck compiler.cabal-fmt)
-                (hlib.dontCheck compiler.haskell-language-server)
-                pkgs.nixfmt-rfc-style
-              ];
             };
-
-          stack-wrapped = pkgs.symlinkJoin {
-            name = "stack";
-            paths = [ pkgs.stack ];
-            buildInputs = [ pkgs.makeWrapper ];
-            postBuild = ''
-              wrapProgram $out/bin/stack --add-flags "--no-nix --system-ghc"
-            '';
-          };
         in
         {
           packages.default = mkPkg false;
@@ -132,8 +110,8 @@
 
           apps = {
             format = nix-hs-utils.format compilerPkgs;
-            #lint = nix-hs-utils.lint compilerPkgs;
-            #lint-refactor = nix-hs-utils.lint-refactor compilerPkgs;
+            lint = nix-hs-utils.lint compilerPkgs;
+            lint-refactor = nix-hs-utils.lint-refactor compilerPkgs;
           };
         };
       systems = [

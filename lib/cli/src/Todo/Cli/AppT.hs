@@ -84,7 +84,13 @@ import Effects.System.Terminal
       ),
   )
 import Effects.Time
-  ( MonadTime (getMonotonicTime, getSystemZonedTime),
+  ( MonadTime
+      ( getMonotonicTime,
+        getSystemZonedTime,
+        getTimeZone,
+        loadLocalTZ,
+        utcToLocalZonedTime
+      ),
   )
 import System.Console.Haskeline (InputT)
 import System.Console.Haskeline qualified as H
@@ -268,5 +274,11 @@ instance {-# OVERLAPPING #-} MonadTerminal AppIO where
 instance {-# OVERLAPPING #-} MonadTime AppIO where
   getSystemZonedTime = liftIO getSystemZonedTime
   {-# INLINEABLE getSystemZonedTime #-}
+  getTimeZone = liftIO . getTimeZone
+  {-# INLINEABLE getTimeZone #-}
   getMonotonicTime = liftIO getMonotonicTime
   {-# INLINEABLE getMonotonicTime #-}
+  loadLocalTZ = liftIO loadLocalTZ
+  {-# INLINEABLE loadLocalTZ #-}
+  utcToLocalZonedTime = liftIO . utcToLocalZonedTime
+  {-# INLINEABLE utcToLocalZonedTime #-}

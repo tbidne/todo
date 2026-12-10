@@ -8,13 +8,11 @@
 module Todo.Prelude
   ( module X,
 
-#if !MIN_VERSION_base(4, 20, 0)
-
-    -- * Anti-punning aliases
-    List,
+  -- * Anti-punning aliases
     Tuple2,
     Tuple3,
-
+#if !MIN_VERSION_base(4, 20, 0)
+    List,
 #endif
 
     -- * Folding
@@ -137,9 +135,6 @@ import Data.Text.Builder.Linear qualified as TBL
 import Data.Text.Display as X (Display (displayBuilder), display)
 import Data.Traversable as X (Traversable (sequenceA, traverse))
 import Data.Tuple as X (curry, snd, uncurry)
-#if MIN_VERSION_base(4, 20, 0)
-import Data.Tuple.Experimental as X (Tuple2, Tuple3)
-#endif
 import Data.Tuple.Optics as X (_1, _2)
 import Data.Type.Equality as X (type (~))
 import Data.Word as X (Word16, Word8)
@@ -195,13 +190,13 @@ import System.IO as X (FilePath, IO)
 import System.IO qualified as IO
 import System.IO.Unsafe (unsafePerformIO)
 
-#if !MIN_VERSION_base(4, 20, 0)
-
-type List = []
-
 type Tuple2 a b = (a, b)
 
 type Tuple3 a b c = (a, b, c)
+
+#if !MIN_VERSION_base(4, 20, 0)
+
+type List = []
 
 #endif
 

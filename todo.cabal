@@ -3,7 +3,7 @@ name:               todo
 version:            0.1
 license:            MIT
 license-file:       LICENSE
-tested-with:        GHC ==9.8.4 || ==9.10.1 || ==9.12.1
+tested-with:        GHC ==9.8 || ==9.10 || ==9.12 || ==9.14
 copyright:          2024-2025 Thomas Bidne
 author:             Thomas Bidne
 maintainer:         tbidne@protonmail.com
@@ -75,26 +75,22 @@ library
     Todo.Utils
 
   build-depends:
-    , aeson                ^>=2.2.0.0
+    , aeson                >=2.2.0.0   && <2.4
     , aeson-pretty         ^>=0.8.9
-    , base                 >=4.19.0.0  && <4.22
+    , base                 >=4.19.0.0  && <4.23
     , bytestring           >=0.10.12.0 && <0.13
-    , containers           >=0.6.2.1   && <0.8
+    , containers           >=0.6.2.1   && <0.9
     , effects-fs           ^>=0.1
     , effects-time         ^>=0.1
     , exception-utils      ^>=0.1
     , exceptions           ^>=0.10.4
-    , nonempty-containers  >=0.3.4.2   && <0.4
+    , nonempty-containers  >=0.3.4.2   && <0.5
     , optics-core          ^>=0.4
     , text                 >=2.0       && <2.2
     , text-builder-linear  ^>=0.1
     , text-display         ^>=1.0.0.0
-    , time                 >=1.9.3     && <1.15
-    , toml-reader          >=0.2.0.0   && <0.3
-
-  -- For tuple syntax
-  if impl(ghc >=9.10.1)
-    build-depends: ghc-experimental >=0.1.0.0 && <9.1202
+    , time                 >=1.9.3     && <1.17
+    , toml-reader          >=0.2.0.0   && <0.4
 
   hs-source-dirs:  lib/core/src
 
@@ -115,7 +111,7 @@ test-suite unit
     , base
     , bytestring
     , containers
-    , hedgehog             >=1.0.2   && <1.6
+    , hedgehog             >=1.0.2   && <1.8
     , nonempty-containers
     , tasty                >=1.1.0.3 && <1.6
     , tasty-hedgehog       >=1.2.0.0 && <1.5
@@ -166,7 +162,7 @@ library todo-cli
     , filepath              >=1.4.100.1 && <1.6
     , haskeline             ^>=0.8.1.1
     , mtl                   >=2.2.1     && <2.4
-    , optparse-applicative  >=0.15      && <0.19
+    , optparse-applicative  >=0.15      && <0.20
     , pretty-terminal       ^>=0.1
     , text
     , time
@@ -198,7 +194,6 @@ test-suite cli-config
     , todo-cli
 
   hs-source-dirs: lib/cli/test/config
-  ghc-options:    -threaded
 
 test-suite cli-functional
   import:         common-lang
@@ -250,7 +245,7 @@ benchmark benchmarks
     , base
     , deepseq      >=1.4.4.0 && <1.6
     , effects-fs
-    , tasty-bench  >=0.3     && <0.5
+    , tasty-bench  >=0.3     && <0.6
     , todo
     , todo-cli
 
